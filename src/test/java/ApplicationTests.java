@@ -1,6 +1,9 @@
 import application.abstractions.AccountRepository;
 import application.abstractions.OperationRepository;
+import application.abstractions.RepositoryNullException;
+import application.contracts.AccountNullException;
 import application.contracts.AccountService;
+import application.contracts.InvalidOperationException;
 import application.models.Account;
 import application.models.CurrentAccount;
 import application.services.AccountServiceImpl;
@@ -143,5 +146,46 @@ public class ApplicationTests {
         catch (Exception e) {
             Assertions.assertDoesNotThrow(as::getBalance);
         }
+    }
+
+    @Tag("ApplicationNegative")
+    @Test
+    public void logIntoAccountTestNoAccount() {
+        HashMap<String, String> accountPin = new HashMap<>();
+
+        CurrentAccount ca = new CurrentAccount(new Account("0000"));
+        AccountRepository ar = new AccountRepositoryImpl(new HashMap<>(), accountPin);
+        OperationRepository or = new OperationRepositoryImpl(new HashMap<>());
+
+        AccountService as = new AccountServiceImpl(ca, ar, or);
+
+        Assertions.assertThrows(AccountNullException.class, () -> as.logIntoAccount("1234", "1234"));
+    }
+
+    @Tag("ApplicationNegative")
+    @Test
+    public void getBalanceTestNullRepository() {
+        CurrentAccount ca = new CurrentAccount(new Account("0000"));
+        OperationRepository or = new OperationRepositoryImpl(new HashMap<>());
+
+        AccountService as = new AccountServiceImpl(ca, null, or);
+
+        Assertions.assertThrows(RepositoryNullException.class, as::getBalance);
+    }
+
+    @Tag("ApplicationNegative")
+    @Test
+    public void withdrawMoneyTestNegativeBalance() {
+        CurrentAccount ca = new CurrentAccount(new Account("0000"));
+        AccountRepository ar = new AccountRepositoryImpl(new HashMap<>(), new HashMap<>());
+        OperationRepository or = new OperationRepositoryImpl(new HashMap<>());
+
+        AccountService as = new AccountServiceImpl(ca, ar, or);
+
+        Assertions.assertDoesNotThrow(() -> as.createNewAccount("1234", "1234"));
+        Assertions.assertDoesNotThrow(() -> as.logIntoAccount("1234", "1234"));
+        Assertions.assertDoesNotThrow(() -> as.depositMoney(BigDecimal.valueOf(0)));
+
+        Assertions.assertThrows(InvalidOperationException.class, () -> as.withdrawMoney(BigDecimal.valueOf(50)));
     }
 }
