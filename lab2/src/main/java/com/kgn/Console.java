@@ -12,16 +12,10 @@ import java.util.List;
 
 public class Console {
     public static void main(String[] args) {
-        try {
-            Class.forName("org.postgresql.Driver");
-        } catch (ClassNotFoundException e) {
-            throw new RuntimeException("PostgreSQL JDBC Driver not found", e);
-        }
-
         Pet pet = new Pet();
-        pet.setName("Pet1");
-        pet.setBreed("Breed1");
-        pet.setColor("Black");
+        pet.setName("Pet2");
+        pet.setBreed("Breed2");
+        pet.setColor("White");
 
         Owner owner = new Owner();
         owner.setName("Owner1");

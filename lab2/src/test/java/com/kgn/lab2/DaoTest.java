@@ -12,6 +12,8 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Vector;
 
 @Testcontainers
 public class DaoTest
@@ -20,7 +22,8 @@ public class DaoTest
     public static PostgreSQLContainer<?> testPG = new PostgreSQLContainer<>("postgres:latest")
             .withDatabaseName("testpg")
             .withUsername("testuser")
-            .withPassword("1111");
+            .withPassword("1111")
+            .withReuse(true);
 
     Owner owner = new Owner();
     OwnerDao ownerDao = new OwnerDao();
@@ -34,20 +37,10 @@ public class DaoTest
         System.setProperty("test.db.password", testPG.getPassword());
     }
 
-    /*@Before
-    public void setUpTestObjects() {
-        owner = new Owner();
-        ownerDao = new OwnerDao();
-        pet = new Pet();
-        petDao = new PetDao();
-
-        ownerDao.setUp();
-        petDao.setUp();
-    }*/
-
     @Test
     @Order(1)
     public void addOwnerTest() {
+        testPG.start();
         owner.setName("Test Owner");
         ownerDao.setUp("testUnit");
         ownerDao.save(owner);
@@ -61,8 +54,10 @@ public class DaoTest
     @Test
     @Order(2)
     public void updateOwnerTest() {
-        owner.setBirthDate(LocalDate.of(2001, 1, 1));
+        testPG.start();
         ownerDao.setUp("testUnit");
+        ownerDao.save(owner);
+        owner.setBirthDate(LocalDate.of(2001, 1, 1));
         ownerDao.update(owner);
 
         Owner savedOwner = ownerDao.getById(owner.getId());
@@ -73,6 +68,7 @@ public class DaoTest
     @Test
     @Order(3)
     public void addPetTest() {
+        testPG.start();
         pet.setName("Test Pet");
         petDao.setUp("testUnit");
         petDao.save(pet);
@@ -80,14 +76,16 @@ public class DaoTest
         Pet savedPet = petDao.getById(pet.getId());
 
         Assertions.assertEquals(pet.getId(), savedPet.getId());
-        Assertions.assertEquals("Test Owner", savedPet.getName());
+        Assertions.assertEquals("Test Pet", savedPet.getName());
     }
 
     @Test
     @Order(4)
     public void updatePetTest() {
-        pet.setBirthDate(LocalDate.of(2001, 1, 1));
+        testPG.start();
         petDao.setUp("testUnit");
+        petDao.save(pet);
+        pet.setBirthDate(LocalDate.of(2001, 1, 1));
         petDao.update(pet);
 
         Pet savedPet = petDao.getById(pet.getId());
@@ -98,9 +96,12 @@ public class DaoTest
     @Test
     @Order(5)
     public void givePetAnOwnerTest() {
+        testPG.start();
         pet.setOwner(owner);
         petDao.setUp("testUnit");
-        petDao.update(pet);
+        ownerDao.setUp("testUnit");
+        ownerDao.save(owner);
+        petDao.save(pet);
 
         Pet savedPet = petDao.getById(pet.getId());
 
@@ -110,9 +111,13 @@ public class DaoTest
     @Test
     @Order(6)
     public void giveOwnerAPetTest() {
+        testPG.start();
+        owner.setPets(new Vector<>());
         owner.getPets().add(pet);
         ownerDao.setUp("testUnit");
-        ownerDao.update(owner);
+        petDao.setUp("testUnit");
+        petDao.save(pet);
+        ownerDao.save(owner);
 
         Owner savedOwner = ownerDao.getById(owner.getId());
 
