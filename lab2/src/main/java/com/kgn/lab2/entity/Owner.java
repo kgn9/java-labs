@@ -1,4 +1,4 @@
-package com.kgn.entities;
+package com.kgn.lab2.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;

@@ -1,6 +1,6 @@
-package com.kgn.dao;
+package com.kgn.lab2.dao;
 
-import com.kgn.entities.Owner;
+import com.kgn.lab2.entity.Owner;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;

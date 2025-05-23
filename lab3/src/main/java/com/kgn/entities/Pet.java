@@ -22,8 +22,9 @@ public class Pet {
     @Id
     @GeneratedValue
     @Column(name = "pet_id")
-    private long id;
+    private Long id;
 
+    @Column(nullable = false)
     private String name;
 
     @Column(name = "birth_date")

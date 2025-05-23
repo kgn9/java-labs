@@ -1,4 +1,4 @@
-package com.kgn.dao;
+package com.kgn.lab2.dao;
 
 import java.util.Collection;
 
