@@ -11,6 +11,4 @@ import java.util.Optional;
 @Repository
 public interface OwnerDao extends JpaRepository<Owner, Long> {
     Optional<Owner> findByName(String name);
-    void deleteById(Long id);
-    void deleteAll();
 }

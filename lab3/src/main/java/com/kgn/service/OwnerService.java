@@ -2,43 +2,63 @@ package com.kgn.service;
 
 import com.kgn.controller.OwnerNotFoundException;
 import com.kgn.dao.OwnerDao;
+import com.kgn.dto.OwnerDto;
 import com.kgn.entities.Owner;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
-import java.util.Collection;
-import java.util.List;
+import java.util.ArrayList;
 
 @Service
 @AllArgsConstructor
 public class OwnerService {
     private final OwnerDao ownerDao;
+    private final ModelMapper modelMapper;
 
-    public Page<Owner> findAll(int page, int size, String sortBy) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
-        return ownerDao.findAll(pageable);
+    private Owner convertToEntity(OwnerDto ownerDto) {
+        return modelMapper.map(ownerDto, Owner.class);
     }
 
-    public Owner findById(Long id) {
-        return ownerDao.findById(id).orElseThrow(OwnerNotFoundException::new);
+    private OwnerDto convertToDto(Owner owner) {
+        return modelMapper.map(owner, OwnerDto.class);
     }
 
-    public Owner findByName(String name) {
-        return ownerDao.findByName(name).orElseThrow(OwnerNotFoundException::new);
+    public Page<OwnerDto> findAll(Pageable pageable) {
+        Page<Owner> owners = ownerDao.findAll(pageable);
+        ArrayList<OwnerDto> ownersDto = new ArrayList<>();
+
+        for (Owner owner : owners) {
+            ownersDto.add(convertToDto(owner));
+        }
+
+        return new PageImpl<>(ownersDto, owners.getPageable(), owners.getTotalElements());
     }
 
-    public Owner add(Owner owner) {
-        return ownerDao.save(owner);
+    public OwnerDto findById(Long id) {
+        Owner owner = ownerDao.findById(id).orElseThrow(OwnerNotFoundException::new);
+        return convertToDto(owner);
     }
 
-    public Owner update(Owner owner) {
-        return ownerDao.save(owner);
+    public OwnerDto findByName(String name) {
+        Owner owner = ownerDao.findByName(name).orElseThrow(OwnerNotFoundException::new);
+        return convertToDto(owner);
+    }
+
+    public OwnerDto add(OwnerDto ownerDto) {
+        Owner owner = ownerDao.save(convertToEntity(ownerDto));
+        return convertToDto(owner);
+    }
+
+    public OwnerDto update(OwnerDto ownerDto) {
+        Owner owner = ownerDao.save(convertToEntity(ownerDto));
+        return convertToDto(owner);
+    }
+
+    public void deleteById(Long id) {
+        ownerDao.deleteById(id);
     }
 }

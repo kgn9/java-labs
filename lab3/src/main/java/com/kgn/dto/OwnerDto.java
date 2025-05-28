@@ -1,6 +1,5 @@
 package com.kgn.dto;
 
-import jakarta.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
 

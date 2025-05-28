@@ -1,6 +1,5 @@
 package com.kgn.dto;
 
-import com.kgn.entities.Owner;
 import lombok.Getter;
 import lombok.Setter;
 
