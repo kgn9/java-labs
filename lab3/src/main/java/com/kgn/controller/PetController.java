@@ -32,6 +32,16 @@ public class PetController {
         return petService.findByName(name);
     }
 
+    @GetMapping("/color/{color}")
+    public Page<PetDto> findByColor(
+            @PathVariable String color,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "name") String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+        return petService.findAll(pageable);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PetDto add(@RequestBody PetDto petDto) {

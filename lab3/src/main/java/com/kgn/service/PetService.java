@@ -46,6 +46,17 @@ public class PetService {
         return convertToDto(pet);
     }
 
+    public Page<PetDto> findByColor(String color, Pageable pageable) {
+        Page<Pet> pets = petDao.findByColor(color, pageable);
+        ArrayList<PetDto> petsDto = new ArrayList<PetDto>();
+
+        for (Pet pet : pets) {
+            petsDto.add(convertToDto(pet));
+        }
+
+        return new PageImpl<>(petsDto, pets.getPageable(), pets.getTotalElements());
+    }
+
     public PetDto add(PetDto petDto) {
         Pet pet = petDao.save(convertToEntity(petDto));
         return convertToDto(pet);
