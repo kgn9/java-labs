@@ -1,13 +1,11 @@
-package com.kgn.entities;
+package com.kgn.lab2.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Column;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,11 +15,11 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@Table(name = "Pets")
-public class Pet {
+@Table(name = "Owners")
+public class Owner {
     @Id
     @GeneratedValue
-    @Column(name = "pet_id")
+    @Column(name = "owner_id")
     private long id;
 
     private String name;
@@ -29,14 +27,6 @@ public class Pet {
     @Column(name = "birth_date")
     private LocalDate birthDate;
 
-    private String breed;
-
-    private String color;
-
-    @OneToOne
-    @JoinColumn(name = "owner_id", referencedColumnName = "owner_id")
-    private Owner owner;
-
-    @ManyToMany
-    private Collection<Pet> friends;
+    @OneToMany
+    private Collection<Pet> pets;
 }

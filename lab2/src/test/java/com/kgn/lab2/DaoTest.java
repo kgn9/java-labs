@@ -1,9 +1,9 @@
 package com.kgn.lab2;
 
-import com.kgn.dao.OwnerDao;
-import com.kgn.dao.PetDao;
-import com.kgn.entities.Owner;
-import com.kgn.entities.Pet;
+import com.kgn.lab2.dao.OwnerDao;
+import com.kgn.lab2.dao.PetDao;
+import com.kgn.lab2.entity.Owner;
+import com.kgn.lab2.entity.Pet;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Order;
