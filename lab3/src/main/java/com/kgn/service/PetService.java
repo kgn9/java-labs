@@ -1,12 +1,16 @@
 package com.kgn.service;
 
 import com.kgn.controller.PetNotFoundException;
+import com.kgn.controller.UsernameAlreadyInUseException;
 import com.kgn.dao.PetDao;
+import com.kgn.dao.UserRepository;
 import com.kgn.dto.PetDto;
 import com.kgn.entities.Pet;
+import com.kgn.entities.User;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.*;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -16,6 +20,7 @@ import java.util.ArrayList;
 public class PetService {
     private final PetDao petDao;
     private final ModelMapper modelMapper;
+    private final UserRepository userRepository;
 
     private Pet convertToEntity(PetDto petDto) {
         return modelMapper.map(petDto, Pet.class);
@@ -23,6 +28,15 @@ public class PetService {
 
     private PetDto convertToDto(Pet pet) {
         return modelMapper.map(pet, PetDto.class);
+    }
+
+    public boolean isOwner(Long petId, String userName) {
+        User user = userRepository.findByName(userName).orElseThrow(UsernameAlreadyInUseException::new);
+        String ownerName = user.getOwner().getName();
+
+        Pet pet = petDao.findById(petId).orElseThrow(PetNotFoundException::new);
+
+        return pet.getOwner().getName().equals(ownerName);
     }
 
     public Page<PetDto> findAll(Pageable pageable) {
