@@ -40,18 +40,6 @@
         <scope>import</scope>
       </dependency>
       <dependency>
-        <groupId>org.testcontainers</groupId>
-        <artifactId>postgresql</artifactId>
-        <version>1.20.0</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.testcontainers</groupId>
-        <artifactId>junit-jupiter</artifactId>
-        <version>1.19.3</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
         <version>42.7.4</version>
@@ -75,11 +63,6 @@
         <groupId>com.h2database</groupId>
         <artifactId>h2</artifactId>
         <version>2.3.232</version>
-      </dependency>
-      <dependency>
-        <groupId>org.springdoc</groupId>
-        <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-        <version>2.5.0</version>
       </dependency>
       <dependency>
         <groupId>io.rest-assured</groupId>
@@ -106,10 +89,9 @@
   </dependencyManagement>
 
   <modules>
-    <module>catservice</module>
-    <module>ownerservice</module>
-    <module>webgateway</module>
-    <module>authserver</module>
+    <module>pet</module>
+    <module>owner</module>
+    <module>gateway</module>
   </modules>
 
 </project>
