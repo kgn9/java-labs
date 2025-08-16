@@ -10,8 +10,8 @@
 
   <groupId>com.kgn</groupId>
   <artifactId>kgn9</artifactId>
-  <version>1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
+  <version>1.0-SNAPSHOT</version>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -97,12 +97,19 @@
         <artifactId>spring-boot-starter-security</artifactId>
         <version>3.3.4</version>
       </dependency>
+      <dependency>
+        <groupId>org.springframework.kafka</groupId>
+        <artifactId>spring-kafka</artifactId>
+        <version>4.0.0-M3</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
 
   <modules>
-    <module>lab2</module>
-    <module>lab3</module>
+    <module>catservice</module>
+    <module>ownerservice</module>
+    <module>webgateway</module>
+    <module>authserver</module>
   </modules>
 
 </project>

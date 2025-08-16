@@ -1,0 +1,20 @@
+server:
+  port: 8081
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/test
+  kafka:
+    bootstrap-servers: http://localhost:9092
+  datasource:
+    url: jdbc:postgresql://localhost:5432/Pet
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: KGNpostgres9900
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
