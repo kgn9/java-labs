@@ -6,6 +6,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.UUID;
 
 @Getter
@@ -24,5 +25,5 @@ public class Owner {
     @Column(name = "birth_date")
     private LocalDate birthDate;
 
-    private Collection<Long> petIds;
+    private Collection<Long> petIds = new HashSet<>();
 }

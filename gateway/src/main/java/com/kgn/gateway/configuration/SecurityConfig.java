@@ -3,6 +3,7 @@ package com.kgn.gateway.configuration;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.oauth2.client.oidc.web.server.logout.OidcClientInitiatedServerLogoutSuccessHandler;
@@ -27,6 +28,7 @@ public class SecurityConfig {
                                                          ServerLogoutSuccessHandler logoutSuccessHandler,
                                                          ServerLogoutHandler logoutHandler) {
         return http
+                .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(auth -> auth
                         .anyExchange().authenticated())
                 .oauth2Login(oauth2 -> oauth2

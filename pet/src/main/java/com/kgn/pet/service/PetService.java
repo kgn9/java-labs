@@ -1,6 +1,9 @@
 package com.kgn.pet.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kgn.pet.dto.PetDto;
+import com.kgn.pet.dto.PetEvent;
 import com.kgn.pet.entity.Pet;
 import com.kgn.pet.exception.PetNotFoundException;
 import com.kgn.pet.repository.PetRepository;
@@ -33,7 +36,14 @@ public class PetService {
         kafkaTemplate.send(topicName, message);
     }
 
-    @KafkaListener(topics = "topic1", groupId = "group1")
+    public void sendEvent(PetEvent event) throws JsonProcessingException {
+        var mapper = new ObjectMapper();
+        String jsonMessage = mapper.writeValueAsString(event);
+
+        kafkaTemplate.send("topic1", jsonMessage);
+    }
+
+    @KafkaListener(topics = "topic1", groupId = "group2")
     public void listener(String message) {
         log.info("KafkaHandler [String] {}", message);
     }
@@ -94,8 +104,16 @@ public class PetService {
 
     public PetDto add(PetDto petDto) {
         Pet pet = petRepository.save(convertToEntity(petDto));
-        sendMessage("topic1",
-                String.format("Added PET(%d) with OWNER(%s)", petDto.getId(), petDto.getOwnerId()));
+
+        try {
+            sendEvent(new PetEvent(
+                    "add",
+                    pet.getId(),
+                    pet.getOwnerId()
+            ));
+        } catch (Exception e) {
+            log.info(e.getMessage());
+        }
 
         return convertToDto(pet);
     }
@@ -107,8 +125,17 @@ public class PetService {
 
     public void deleteById(Long id) {
         Pet pet = petRepository.findById(id).orElseThrow(PetNotFoundException::new);
-        sendMessage("topic1",
-                String.format("Deleted PET(%s) with OWNER(%d)", pet.getOwnerId(), id));
+
+        try {
+            sendEvent(new PetEvent(
+                    "delete",
+                    id,
+                    pet.getOwnerId()
+            ));
+        } catch (Exception e) {
+            log.info(e.getMessage());
+        }
+
         petRepository.deleteById(id);
     }
 }

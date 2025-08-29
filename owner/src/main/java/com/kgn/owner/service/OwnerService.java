@@ -1,6 +1,9 @@
 package com.kgn.owner.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kgn.owner.dto.OwnerDto;
+import com.kgn.owner.dto.PetEvent;
 import com.kgn.owner.entity.Owner;
 import com.kgn.owner.exception.OwnerNotFoundException;
 import com.kgn.owner.repository.OwnerRepository;
@@ -15,6 +18,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 @Service
 @Slf4j
@@ -29,8 +33,17 @@ public class OwnerService {
     }
 
     @KafkaListener(topics = "topic1", groupId = "group1")
-    public void listener(String message) {
+    public void listener(String message) throws JsonProcessingException {
         log.info("KafkaHandler [String] {}", message);
+
+        var mapper = new ObjectMapper();
+        PetEvent event = mapper.readValue(message, PetEvent.class);
+
+        switch (event.getEventType()) {
+            case "add" -> addPet(event.getPetId(), event.getOwnerId());
+            case "delete" -> deletePet(event.getPetId(), event.getOwnerId());
+            default -> log.info("KafkaHandler Unknown event type");
+        }
     }
 
     private Owner convertToEntity(OwnerDto ownerDto) {
@@ -39,6 +52,18 @@ public class OwnerService {
 
     private OwnerDto convertToDto(Owner owner) {
         return modelMapper.map(owner, OwnerDto.class);
+    }
+
+    private void addPet(Long petId, UUID ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        owner.getPetIds().add(petId);
+        ownerRepository.save(owner);
+    }
+
+    private void deletePet(Long petId, UUID ownerId) {
+        Owner owner = ownerRepository.findById(ownerId).orElseThrow();
+        owner.getPetIds().remove(petId);
+        ownerRepository.save(owner);
     }
 
     public Page<OwnerDto> findAll(Pageable pageable) {
@@ -52,7 +77,7 @@ public class OwnerService {
         return new PageImpl<>(ownersDto, owners.getPageable(), owners.getTotalElements());
     }
 
-    public OwnerDto findById(Long id) {
+    public OwnerDto findById(UUID id) {
         Owner owner = ownerRepository.findById(id).orElseThrow(OwnerNotFoundException::new);
         return convertToDto(owner);
     }
@@ -72,7 +97,7 @@ public class OwnerService {
         return convertToDto(owner);
     }
 
-    public void deleteById(Long id) {
+    public void deleteById(UUID id) {
         ownerRepository.deleteById(id);
     }
 }

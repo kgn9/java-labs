@@ -21,7 +21,7 @@ public class PetController {
     private final PetService petService;
 
     @GetMapping("/message")
-    @PreAuthorize("hasRole('admin')")
+    //@PreAuthorize("hasRole('admin')")
     public ResponseEntity<String> getMessage() {
         petService.sendMessage("topic1", "This is a kafka message from the PetService");
         return ResponseEntity.ok("This is a pet controller");

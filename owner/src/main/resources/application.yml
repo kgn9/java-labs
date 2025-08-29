@@ -13,7 +13,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/Owner
     driverClassName: org.postgresql.Driver
     username: postgres
-    password: KGNpostgres9900
+    password: 55555
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:

@@ -1,20 +1,23 @@
 services:
-  webgateway:
-    image: webgateway:1.0-SNAPSHOT
+  gateway:
+    container_name: Gateway
+    image: gateway:1.0-SNAPSHOT
     ports:
       - "9450:9450"
     networks:
       - lab5_network
 
-  catservice:
-    image: catservice:1.0-SNAPSHOT
+  pet:
+    container_name: Pet
+    image: pet:1.0-SNAPSHOT
     ports:
       - "8081:8081"
     networks:
       - lab5_network
 
-  ownerservice:
-    image: ownerservice:1.0-SNAPSHOT
+  owner:
+    container_name: Owner
+    image: owner:1.0-SNAPSHOT
     ports:
       - "8082:8082"
     networks:

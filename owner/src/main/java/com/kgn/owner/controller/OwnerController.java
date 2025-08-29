@@ -70,7 +70,7 @@ public class OwnerController {
     }
 
     @GetMapping("/{id}")
-    public OwnerDto findById(@PathVariable Long id) {
+    public OwnerDto findById(@PathVariable UUID id) {
         return ownerService.findById(id);
     }
 
@@ -92,7 +92,7 @@ public class OwnerController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable Long id) {
+    public void deleteById(@PathVariable UUID id) {
         ownerService.deleteById(id);
     }
 }
