@@ -26,7 +26,7 @@ spring:
         registration:
           keycloak:
             client-id: test-gateway-client
-            client-secret: ibaUHmOHGBrjQmXTWSWOtWvvY3bSrsOw
+            client-secret: LbAQkjwyihCUmYcQdfXztpcw6KYoqmsi
             authorization-grant-type: authorization_code
             scope:
             - openid

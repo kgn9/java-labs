@@ -37,10 +37,8 @@ public class OwnerController {
     @GetMapping("/token")
     public Jwt getToken() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication instanceof JwtAuthenticationToken) {
-            JwtAuthenticationToken jwtToken = (JwtAuthenticationToken) authentication;
-            Jwt jwt = jwtToken.getToken();
-            return jwt;
+        if (authentication instanceof JwtAuthenticationToken jwtToken) {
+            return jwtToken.getToken();
         }
         return null;
     }
@@ -53,12 +51,6 @@ public class OwnerController {
         }
         return "Authentication type: " + authentication.getClass().getName();
     }
-
-    @GetMapping("/access-token")
-    public OidcIdToken getAccessToken(@AuthenticationPrincipal OidcUser oidcUser) {
-        return oidcUser.getIdToken();
-    }
-
 
     @GetMapping
     public Page<OwnerDto> findAll(

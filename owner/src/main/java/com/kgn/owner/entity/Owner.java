@@ -15,7 +15,6 @@ import java.util.UUID;
 @Table(name = "owners")
 public class Owner {
     @Id
-    // @GeneratedValue
     @Column(name = "owner_id")
     private UUID id;
 
