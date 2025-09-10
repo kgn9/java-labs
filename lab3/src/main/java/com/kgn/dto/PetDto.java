@@ -13,5 +13,5 @@ public class PetDto {
     private LocalDate birthDate;
     private String breed;
     private String color;
-    private OwnerDto owner;
+    private Long ownerId;
 }

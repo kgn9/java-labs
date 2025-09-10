@@ -1,11 +1,9 @@
 package com.kgn.dao;
 
 import com.kgn.entities.Owner;
-import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.Collection;
 import java.util.Optional;
 
 @Repository

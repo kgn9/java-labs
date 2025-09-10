@@ -5,6 +5,7 @@ import com.kgn.service.OwnerService;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -36,6 +37,13 @@ public class OwnerController {
     @ResponseStatus(HttpStatus.CREATED)
     public OwnerDto add(@RequestBody OwnerDto ownerDto) {
         return ownerService.add(ownerDto);
+    }
+
+    @PutMapping("/add-pet")
+    public void addPetToOwner(
+            @RequestParam Long ownerId,
+            @RequestParam Long petId) {
+        ownerService.addPetToOwner(ownerId, petId);
     }
 
     @PutMapping("/{id}")

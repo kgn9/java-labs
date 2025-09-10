@@ -22,4 +22,9 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<Object> handleBadRequest(Exception ex, WebRequest request) {
         return handleExceptionInternal(ex, ex.getLocalizedMessage(), new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
     }
+
+    @ExceptionHandler({UsernameAlreadyInUseException.class})
+    public ResponseEntity<Object> handleUsedUsername(Exception ex, WebRequest request) {
+        return handleExceptionInternal(ex, "Username is already in use", new HttpHeaders(), HttpStatus.CONFLICT, request);
+    }
 }

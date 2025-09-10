@@ -1,23 +1,17 @@
 package com.kgn.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Column;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
-import java.util.Collection;
+import java.util.Set;
 
 @Getter
 @Setter
 @Entity
-@Table(name = "Pets")
+@Table(name = "pets")
 public class Pet {
     @Id
     @GeneratedValue
@@ -34,10 +28,7 @@ public class Pet {
 
     private String color;
 
-    @OneToOne
-    @JoinColumn(name = "owner_id", referencedColumnName = "owner_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
     private Owner owner;
-
-    @ManyToMany
-    private Collection<Pet> friends;
 }

@@ -2,6 +2,7 @@ package com.kgn.service;
 
 import com.kgn.controller.OwnerNotFoundException;
 import com.kgn.dao.OwnerDao;
+import com.kgn.dao.PetDao;
 import com.kgn.dto.OwnerDto;
 import com.kgn.entities.Owner;
 import lombok.AllArgsConstructor;
@@ -12,11 +13,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Set;
 
 @Service
 @AllArgsConstructor
 public class OwnerService {
     private final OwnerDao ownerDao;
+    private final PetDao petDao;
     private final ModelMapper modelMapper;
 
     private Owner convertToEntity(OwnerDto ownerDto) {
@@ -60,5 +63,18 @@ public class OwnerService {
 
     public void deleteById(Long id) {
         ownerDao.deleteById(id);
+    }
+
+    public void addPetToOwner(Long ownerId, Long petId) {
+        Owner owner = ownerDao.findById(ownerId).orElseThrow(OwnerNotFoundException::new);
+
+        if (owner.getPets() == null) {
+            owner.setPets(Set.of(petDao.findById(petId).orElseThrow()));
+        }
+        else {
+            owner.getPets().add(petDao.findById(petId).orElseThrow());
+        }
+
+        ownerDao.save(owner);
     }
 }
