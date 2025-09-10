@@ -5,6 +5,7 @@ out/
 .idea
 target
 .mvn
+.log
 
 ### Eclipse ###
 .apt_generated

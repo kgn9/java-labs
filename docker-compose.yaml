@@ -1,0 +1,78 @@
+services:
+  gateway:
+    container_name: Gateway
+    image: gateway:1.0-SNAPSHOT
+    ports:
+      - "9450:9450"
+    networks:
+      - lab5_network
+
+  pet:
+    container_name: Pet
+    image: pet:1.0-SNAPSHOT
+    ports:
+      - "8081:8081"
+    networks:
+      - lab5_network
+
+  owner:
+    container_name: Owner
+    image: owner:1.0-SNAPSHOT
+    ports:
+      - "8082:8082"
+    networks:
+      - lab5_network
+
+  postgres:
+    container_name: Postgres
+    image: postgres
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: keycloak
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5435:5432"
+    networks:
+      - lab5_network
+    restart: unless-stopped
+
+  keycloak:
+    container_name: Keycloak
+    image: quay.io/keycloak/keycloak:latest
+    ports:
+      - "9090:8080"
+    environment:
+      KC_LOG_LEVEL: INFO
+      KC_DB: postgres
+      #DB_VENDOR: POSTGRES
+      #DB_ADDR: host.docker.internal
+      KC_DB_URL: jdbc:postgresql://host.docker.internal:5432/keycloak
+      #DB_PORT: 5432
+      DB_DATABASE: keycloak
+      DB_SCHEMA: public
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: 55555
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command:
+      - "start-dev"
+
+  kafka:
+    container_name: Kafka
+    image: apache/kafka:latest
+    ports:
+      - "9092:9092"
+    networks:
+      - lab5_network
+
+networks:
+  lab5_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  keycloak:
+    driver: local

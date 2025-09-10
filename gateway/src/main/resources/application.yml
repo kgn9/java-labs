@@ -1,0 +1,40 @@
+server:
+  port: 9450
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: owner-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/owner/**
+          filters:
+            - TokenRelay=
+        - id: pet-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/pet/**
+          filters:
+            - TokenRelay=
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:9090/realms/test
+        registration:
+          keycloak:
+            client-id: test-gateway-client
+            client-secret: LbAQkjwyihCUmYcQdfXztpcw6KYoqmsi
+            authorization-grant-type: authorization_code
+            scope:
+            - openid
+            - roles
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: TRACE
+    org.springframework.security.web: DEBUG
+    org.springframework.web: DEBUG
